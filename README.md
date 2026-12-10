@@ -19,9 +19,7 @@ Use the following credentials on `/login` to access the Account & Vendor Dashboa
 
 ---
 
-## Live Demo :-
-
-https://topinteriorsindia.in
+## Live Demo :- https://interior-frontend-inky.vercel.app
 
 ---
 
