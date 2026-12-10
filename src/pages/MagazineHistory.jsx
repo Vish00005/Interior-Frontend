@@ -1,4 +1,5 @@
 import DashboardLayout from "../components/DashboardLayout";
+import Icon from "../components/Icon";
 import { EmptyState } from "../components/ui";
 
 export default function MagazineHistory() {
