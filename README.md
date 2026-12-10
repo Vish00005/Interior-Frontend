@@ -11,21 +11,29 @@ A responsive **React + Vite + Tailwind CSS** frontend UI for **Top Interiors Ind
 
 Use the following credentials on `/login` to access the Account & Vendor Dashboard:
 
-| Field | Value |
-| --- | --- |
-| **Email** | `vishal.j.khim@gmail.com` |
-| **Mobile** *(alternative)* | `9099089554` or `+91 9099089554` |
-| **Password** | `12345678` |
+| Field                      | Value                            |
+| -------------------------- | -------------------------------- |
+| **Email**                  | `vishal.j.khim@gmail.com`        |
+| **Mobile** _(alternative)_ | `9099089554` or `+91 9099089554` |
+| **Password**               | `12345678`                       |
+
+---
+
+## Live Demo :-
+
+https://topinteriorsindia.in
 
 ---
 
 ## Installation & Running Locally
 
 ### Prerequisites
+
 - **Node.js** `>= 18.x`
 - **npm** `>= 9.x`
 
 ### Steps
+
 ```bash
 # 1. Install dependencies
 npm install
@@ -54,33 +62,35 @@ npm run preview
 ## Application Routes
 
 ### Public & Auth Routes
-| Route | Page | Description |
-| --- | --- | --- |
-| `/` | `Home` | Hero search bar, popular locations, category marquee, testimonials, and quick links |
-| `/vendors` | `Listing` | Filterable & paginated vendor directory (responsive grid on desktop, list cards on mobile) |
-| `/architects` | `Listing` | Filterable & paginated architects/designers directory |
-| `/open-inquiries` | Redirect | Redirects to `/my-account/tenders` |
-| `/login` | `Login` | Split-screen login page |
-| `/sign-up` | `SignUp` | Split-screen account registration UI |
+
+| Route             | Page      | Description                                                                                |
+| ----------------- | --------- | ------------------------------------------------------------------------------------------ |
+| `/`               | `Home`    | Hero search bar, popular locations, category marquee, testimonials, and quick links        |
+| `/vendors`        | `Listing` | Filterable & paginated vendor directory (responsive grid on desktop, list cards on mobile) |
+| `/architects`     | `Listing` | Filterable & paginated architects/designers directory                                      |
+| `/open-inquiries` | Redirect  | Redirects to `/my-account/tenders`                                                         |
+| `/login`          | `Login`   | Split-screen login page                                                                    |
+| `/sign-up`        | `SignUp`  | Split-screen account registration UI                                                       |
 
 ### Dashboard Routes (Protected by `AuthProvider`)
-| Route | Page | Description |
-| --- | --- | --- |
-| `/my-account` | Redirect | Redirects to `/my-account/profile` |
-| `/my-account/profile` | `Profile` | User profile details, state/city selection, inline email & mobile edit |
-| `/my-account/rfq` | `GetQuotation` | Get Quotation (RFQ): `Request quotes`, `Active quotes`, and `History` tabs |
-| `/my-account/dashboard` | `Dashboard` | Vendor dashboard overview / empty listing prompt |
-| `/my-account/manage-listing` | `ManageListing` | Empty state + `Company` / `Individual` vendor listing creation form |
-| `/my-account/tenders` | `Tenders` | Open Inquiries / Quotations (`Open Quotations` & `My Applied Quotations` tabs) |
-| `/my-account/inquiries` | `Inquiries` | Direct inquiries table with search and custom `All Statuses` dropdown |
-| `/my-account/upgrade-membership` | `UpgradeMembership` | `Current` & `Upgrade` tabs with Free, Professional, and Premium plans |
-| `/my-account/reviews` | `Reviews` | `RECEIVED REVIEWS` and `SENT REVIEWS` tabs |
-| `/my-account/favorites` | `Favorites` | Saved/bookmarked listings with state/city/category filters |
-| `/my-account/referrals` | `Referrals` | Referral code (`TIIDDLQJ`), shareable link, and referral stats |
-| `/my-account/magazine/subscription` | `MagazineSubscription` | Active TII Magazine subscription status |
-| `/my-account/magazine/subscribe` | `MagazineSubscribe` | Yearly, Single Issue, and Sample PDF magazine options |
-| `/my-account/magazine/history` | `MagazineHistory` | Magazine payment history |
-| `/my-account/support-tickets` | `SupportTickets` | Raise Ticket form and support tickets history |
+
+| Route                               | Page                   | Description                                                                    |
+| ----------------------------------- | ---------------------- | ------------------------------------------------------------------------------ |
+| `/my-account`                       | Redirect               | Redirects to `/my-account/profile`                                             |
+| `/my-account/profile`               | `Profile`              | User profile details, state/city selection, inline email & mobile edit         |
+| `/my-account/rfq`                   | `GetQuotation`         | Get Quotation (RFQ): `Request quotes`, `Active quotes`, and `History` tabs     |
+| `/my-account/dashboard`             | `Dashboard`            | Vendor dashboard overview / empty listing prompt                               |
+| `/my-account/manage-listing`        | `ManageListing`        | Empty state + `Company` / `Individual` vendor listing creation form            |
+| `/my-account/tenders`               | `Tenders`              | Open Inquiries / Quotations (`Open Quotations` & `My Applied Quotations` tabs) |
+| `/my-account/inquiries`             | `Inquiries`            | Direct inquiries table with search and custom `All Statuses` dropdown          |
+| `/my-account/upgrade-membership`    | `UpgradeMembership`    | `Current` & `Upgrade` tabs with Free, Professional, and Premium plans          |
+| `/my-account/reviews`               | `Reviews`              | `RECEIVED REVIEWS` and `SENT REVIEWS` tabs                                     |
+| `/my-account/favorites`             | `Favorites`            | Saved/bookmarked listings with state/city/category filters                     |
+| `/my-account/referrals`             | `Referrals`            | Referral code (`TIIDDLQJ`), shareable link, and referral stats                 |
+| `/my-account/magazine/subscription` | `MagazineSubscription` | Active TII Magazine subscription status                                        |
+| `/my-account/magazine/subscribe`    | `MagazineSubscribe`    | Yearly, Single Issue, and Sample PDF magazine options                          |
+| `/my-account/magazine/history`      | `MagazineHistory`      | Magazine payment history                                                       |
+| `/my-account/support-tickets`       | `SupportTickets`       | Raise Ticket form and support tickets history                                  |
 
 ---
 
