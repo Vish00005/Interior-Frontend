@@ -15,7 +15,8 @@ import {
 import { useAuth } from "../auth";
 import { CATS, STATES, citiesOf } from "../data";
 
-const YEARS = Array.from({ length: 47 }, (_, i) => 2026 - i);
+const YEARS = [];
+for (let y = 2026; y >= 1980; y--) YEARS.push(y);
 
 const DocBrowse = ({ placeholder }) => (
   <>

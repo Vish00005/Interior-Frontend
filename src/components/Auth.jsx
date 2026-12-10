@@ -26,18 +26,23 @@ export const AuthLeft = ({ title, text }) => (
   </div>
 );
 
-export const Field = ({ label, children, className = "mb-[1.4rem]" }) => (
+export const Field = ({ label, error, children, className = "mb-[1.4rem]" }) => (
   <div className={className}>
     <label className="block text-[1.05rem] font-semibold mb-[0.55rem] text-ink">
       {label} <b className="text-[#d92d20] font-semibold">*</b>
     </label>
     {children}
+    {error && (
+      <p className="text-[#d92d20] text-[0.9rem] font-medium mt-[0.35rem] mb-0">
+        {error}
+      </p>
+    )}
   </div>
 );
 
 export const Input = ({ icon, type = "text", ...p }) => {
-  const [show, setShow] = useState(false),
-    pw = type === "password";
+  const [show, setShow] = useState(false);
+  const isPassword = type === "password";
   return (
     <div className="flex items-center border-[1.5px] border-[#dfe5ec] rounded-[1rem] h-[3.8rem] px-[1.2rem] bg-white gap-[0.9rem] focus-within:border-[#3a7455]">
       <span className="text-[#94a3b8] flex">
@@ -51,11 +56,11 @@ export const Input = ({ icon, type = "text", ...p }) => {
         />
       </span>
       <input
-        type={pw && show ? "text" : type}
+        type={isPassword && show ? "text" : type}
         className="flex-1 min-w-0 border-0 outline-none bg-transparent font-sans text-[1.15rem] text-ink"
         {...p}
       />
-      {pw && (
+      {isPassword && (
         <button
           type="button"
           className="text-[#94a3b8] flex bg-transparent border-0 cursor-pointer p-0"

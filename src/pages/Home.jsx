@@ -46,8 +46,8 @@ const Links = ({ title, items }) => (
 );
 
 export default function Home() {
-  const [vals, setVals] = useState({ state: "", city: "", cat: "" }),
-    go = useNavigate();
+  const [vals, setVals] = useState({ state: "", city: "", cat: "" });
+  const go = useNavigate();
   return (
     <main>
       <div

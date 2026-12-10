@@ -1,49 +1,61 @@
 import { useState, useEffect } from "react";
 import { STATES, citiesOf } from "../data";
 
-const F = [
+const FIELDS = [
   ["state", "State"],
   ["city", "City"],
   ["cat", "Category"],
 ];
 
-// State / City / Category comboboxes with a type-to-filter dropdown
 export default function Fields({ vals, set, cats, className = "" }) {
-  const [open, setOpen] = useState(null),
-    [typed, setTyped] = useState(false);
+  const [openField, setOpenField] = useState(null);
+  const [typed, setTyped] = useState(false);
+
   useEffect(() => {
-    const f = (e) => {
-      if (!e.target.closest(".f-box")) setOpen(null);
+    const closeOnOutsideClick = (e) => {
+      if (!e.target.closest(".f-box")) setOpenField(null);
     };
-    document.addEventListener("mousedown", f);
-    return () => document.removeEventListener("mousedown", f);
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    return () => document.removeEventListener("mousedown", closeOnOutsideClick);
   }, []);
-  const src = (k) =>
-    k === "state" ? STATES : k === "city" ? citiesOf(vals.state) : cats;
-  const change = (k, v) =>
-    set({ ...vals, [k]: v, ...(k === "state" ? { city: "" } : {}) });
-  return F.map(([k, ph]) => {
-    const q = typed && open === k ? vals[k].toLowerCase() : "";
-    const list = src(k).filter((x) => x.toLowerCase().includes(q));
-    const isOpen = open === k;
+
+  function getOptions(key) {
+    if (key === "state") return STATES;
+    if (key === "city") return citiesOf(vals.state);
+    return cats;
+  }
+
+  function handleChange(key, value) {
+    const next = { ...vals, [key]: value };
+    if (key === "state") next.city = "";
+    set(next);
+  }
+
+  return FIELDS.map(([key, placeholder]) => {
+    const isOpen = openField === key;
+    const query = typed && isOpen ? vals[key].toLowerCase() : "";
+    const list = getOptions(key).filter((item) =>
+      item.toLowerCase().includes(query),
+    );
+
     return (
       <div
-        key={k}
-        className={`f-box relative flex-1 min-w-0 flex items-center ${k !== "cat" ? "after:content-[''] after:absolute after:right-0 after:top-[0.45rem] after:bottom-[0.45rem] after:border-r after:border-[#e3e3e3]" : ""} ${className}`}
+        key={key}
+        className={`f-box relative flex-1 min-w-0 flex items-center ${key !== "cat" ? "after:content-[''] after:absolute after:right-0 after:top-[0.45rem] after:bottom-[0.45rem] after:border-r after:border-[#e3e3e3]" : ""} ${className}`}
       >
         <input
-          placeholder={ph}
+          placeholder={placeholder}
           autoComplete="off"
-          value={vals[k]}
+          value={vals[key]}
           className="w-full h-full border-0 outline-none bg-transparent pl-[0.9rem] pr-[1.8rem] md:pl-[2.1rem] md:pr-[3rem] font-semibold text-[0.98rem] md:text-[1.1rem] font-sans text-[#555] placeholder-[#555] cursor-pointer min-w-0"
           onFocus={() => {
             setTyped(false);
-            setOpen(k);
+            setOpenField(key);
           }}
           onChange={(e) => {
-            change(k, e.target.value);
+            handleChange(key, e.target.value);
             setTyped(true);
-            setOpen(k);
+            setOpenField(key);
           }}
         />
         <i
@@ -57,23 +69,23 @@ export default function Fields({ vals, set, cats, className = "" }) {
           <div
             className="absolute top-full left-0 w-full max-h-[16.7rem] overflow-y-auto bg-white rounded-[0.9rem] shadow-[0_0.5rem_1.6rem_rgba(0,0,0,0.2)] py-[0.3rem] text-left z-20"
             onMouseDown={(e) => {
-              const a = e.target.closest("a");
-              if (!a) return;
+              const link = e.target.closest("a");
+              if (!link) return;
               e.preventDefault();
-              change(k, a.textContent);
-              setOpen(null);
+              handleChange(key, link.textContent);
+              setOpenField(null);
               document.activeElement.blur();
             }}
           >
             {list.length ? (
-              list.map((x) => (
+              list.map((item) => (
                 <a
-                  key={x}
+                  key={item}
                   href="#"
                   onClick={(e) => e.preventDefault()}
                   className="block h-[2.78rem] leading-[2.78rem] px-[1.05rem] font-semibold text-[1.05rem] text-[#333] hover:bg-[#eef7f4]"
                 >
-                  {x}
+                  {item}
                 </a>
               ))
             ) : (

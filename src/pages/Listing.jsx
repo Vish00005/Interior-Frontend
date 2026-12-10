@@ -1,17 +1,19 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import Fields from "../components/Fields";
 import Icon from "../components/Icon";
 import { Container } from "../components/ui";
 
-const pages = (p, N) =>
-  N <= 7
-    ? [...Array(N)].map((_, i) => i + 1)
-    : p <= 3
-      ? [1, 2, 3, "…", N]
-      : p >= N - 2
-        ? [1, "…", N - 2, N - 1, N]
-        : [1, "…", p - 1, p, p + 1, "…", N];
+function getPageNumbers(current, total) {
+  if (total <= 7) {
+    const nums = [];
+    for (let i = 1; i <= total; i++) nums.push(i);
+    return nums;
+  }
+  if (current <= 3) return [1, 2, 3, "…", total];
+  if (current >= total - 2) return [1, "…", total - 2, total - 1, total];
+  return [1, "…", current - 1, current, current + 1, "…", total];
+}
 
 function ListingCard({ d }) {
   return (
@@ -75,41 +77,46 @@ function ListingCard({ d }) {
 }
 
 export default function Listing({ data, cats }) {
-  const locState = useLocation().state;
-  const init = locState || { state: "", city: "", cat: "" };
-  const [vals, setVals] = useState(init),
-    [applied, setApplied] = useState(init),
-    [page, setPage] = useState(1),
-    [per, setPer] = useState(12);
+  const location = useLocation();
+  const initialFilters = location.state || { state: "", city: "", cat: "" };
+  const [vals, setVals] = useState(initialFilters);
+  const [applied, setApplied] = useState(initialFilters);
+  const [page, setPage] = useState(1);
+  const [perPage, setPerPage] = useState(12);
+
   const apply = () => {
     setApplied(vals);
     setPage(1);
   };
-  const list = useMemo(() => {
-    const [s, c, k, q] = [
-      applied.state || "",
-      applied.city || "",
-      applied.cat || "",
-      applied.q || "",
-    ].map((x) => x.trim().toLowerCase());
-    return data.filter(
-      (d) =>
-        (!s || d.st.toLowerCase().includes(s)) &&
-        (!c || d.city.toLowerCase().includes(c)) &&
-        (!k || d.cs.some((x) => x.toLowerCase().includes(k))) &&
-        (!q ||
-          d.n.toLowerCase().includes(q) ||
-          d.loc.toLowerCase().includes(q) ||
-          d.cs.some((x) => x.toLowerCase().includes(q))),
-    );
-  }, [data, applied]);
-  const total = list.length,
-    N = Math.max(1, Math.ceil(total / per)),
-    p = Math.min(page, N),
-    a = (p - 1) * per,
-    shown = list.slice(a, a + per);
-  const go = (n) => {
-    setPage(n);
+
+  const stateFilter = (applied.state || "").trim().toLowerCase();
+  const cityFilter = (applied.city || "").trim().toLowerCase();
+  const catFilter = (applied.cat || "").trim().toLowerCase();
+  const searchFilter = (applied.q || "").trim().toLowerCase();
+
+  const list = data.filter((d) => {
+    if (stateFilter && !d.st.toLowerCase().includes(stateFilter)) return false;
+    if (cityFilter && !d.city.toLowerCase().includes(cityFilter)) return false;
+    if (catFilter && !d.cs.some((x) => x.toLowerCase().includes(catFilter)))
+      return false;
+    if (
+      searchFilter &&
+      !d.n.toLowerCase().includes(searchFilter) &&
+      !d.loc.toLowerCase().includes(searchFilter) &&
+      !d.cs.some((x) => x.toLowerCase().includes(searchFilter))
+    )
+      return false;
+    return true;
+  });
+
+  const total = list.length;
+  const totalPages = Math.max(1, Math.ceil(total / perPage));
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = (currentPage - 1) * perPage;
+  const shown = list.slice(startIndex, startIndex + perPage);
+
+  const go = (nextPage) => {
+    setPage(nextPage);
     window.scrollTo(0, 0);
   };
 
@@ -158,9 +165,9 @@ export default function Listing({ data, cats }) {
           </label>
           <select
             className="h-[2.75rem] w-[4.6rem] border border-[#e5e8ec] rounded-[0.65rem] bg-white font-bold text-[1.05rem] font-sans px-[0.9rem] text-[#1d2433] cursor-pointer"
-            value={per}
+            value={perPage}
             onChange={(e) => {
-              setPer(+e.target.value);
+              setPerPage(Number(e.target.value));
               setPage(1);
             }}
           >
@@ -169,12 +176,13 @@ export default function Listing({ data, cats }) {
             ))}
           </select>
           <span className="font-bold text-[#6b7280] text-[0.9rem] ml-[0.3rem]">
-            Showing {total ? a + 1 : 0}-{a + shown.length} of {total}
+            Showing {total ? startIndex + 1 : 0}-{startIndex + shown.length} of{" "}
+            {total}
           </span>
           <div className="ml-auto flex gap-[0.6rem]">
             <button
-              disabled={p === 1}
-              onClick={() => go(p - 1)}
+              disabled={currentPage === 1}
+              onClick={() => go(currentPage - 1)}
               className="min-w-[2.75rem] h-[2.75rem] border border-[#e5e8ec] bg-white rounded-[0.65rem] font-bold text-[1.05rem] text-[#2b3340] cursor-pointer px-[0.7rem] grid place-items-center disabled:opacity-50 disabled:cursor-default"
             >
               <Icon
@@ -188,7 +196,7 @@ export default function Listing({ data, cats }) {
                 strokeLinejoin="round"
               />
             </button>
-            {pages(p, N).map((x, i) =>
+            {getPageNumbers(currentPage, totalPages).map((x, i) =>
               x === "…" ? (
                 <button
                   key={i}
@@ -202,7 +210,7 @@ export default function Listing({ data, cats }) {
                   key={i}
                   onClick={() => go(x)}
                   className={`min-w-[2.75rem] h-[2.75rem] border rounded-[0.65rem] font-bold text-[1.05rem] cursor-pointer px-[0.7rem] grid place-items-center ${
-                    x === p
+                    x === currentPage
                       ? "bg-[#4f86ee] border-[#4f86ee] text-white"
                       : "border-[#e5e8ec] bg-white text-[#2b3340]"
                   }`}
@@ -212,8 +220,8 @@ export default function Listing({ data, cats }) {
               ),
             )}
             <button
-              disabled={p === N}
-              onClick={() => go(p + 1)}
+              disabled={currentPage === totalPages}
+              onClick={() => go(currentPage + 1)}
               className="min-w-[2.75rem] h-[2.75rem] border border-[#e5e8ec] bg-white rounded-[0.65rem] font-bold text-[1.05rem] text-[#2b3340] cursor-pointer px-[0.7rem] grid place-items-center disabled:opacity-50 disabled:cursor-default"
             >
               <Icon
