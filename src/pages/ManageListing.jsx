@@ -17,6 +17,19 @@ import { CATS, STATES, citiesOf } from "../data";
 
 const YEARS = Array.from({ length: 47 }, (_, i) => 2026 - i);
 
+const DocBrowse = ({ placeholder }) => (
+  <>
+    <label className="flex items-center justify-between h-[3.6rem] border border-[#e2e8f0] rounded-[0.7rem] px-[1rem] cursor-pointer">
+      <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden />
+      <span className="text-[#9ca3af] text-[1rem]">{placeholder}</span>
+      <span className="text-brand font-bold text-[1rem]">Browse</span>
+    </label>
+    <small className="block text-[0.88rem] text-[#e53935] mt-[0.4rem]">
+      Incorrect or random documents may lead to permanent profile suspension.
+    </small>
+  </>
+);
+
 export default function ManageListing() {
   const { user } = useAuth();
   const [creating, setCreating] = useState(false);
@@ -107,19 +120,7 @@ export default function ManageListing() {
                 label="ID Proof (Aadhaar, PAN, Driving License)"
                 required
               >
-                <label className="flex items-center justify-between h-[3.6rem] border border-[#e2e8f0] rounded-[0.7rem] px-[1rem] cursor-pointer">
-                  <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden />
-                  <span className="text-[#9ca3af] text-[1rem]">
-                    Upload Aadhaar, PAN or DL
-                  </span>
-                  <span className="text-brand font-bold text-[1rem]">
-                    Browse
-                  </span>
-                </label>
-                <small className="block text-[0.88rem] text-[#e53935] mt-[0.4rem]">
-                  Incorrect or random documents may lead to permanent profile
-                  suspension.
-                </small>
+                <DocBrowse placeholder="Upload Aadhaar, PAN or DL" />
               </FormField>
             </>
           ) : (
@@ -153,19 +154,7 @@ export default function ManageListing() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-[1.4rem]">
                 <FormField label="Legal Document (GST, COI, MSME)" required>
-                  <label className="flex items-center justify-between h-[3.6rem] border border-[#e2e8f0] rounded-[0.7rem] px-[1rem] cursor-pointer">
-                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden />
-                    <span className="text-[#9ca3af] text-[1rem]">
-                      Upload GST, COI, MSME
-                    </span>
-                    <span className="text-brand font-bold text-[1rem]">
-                      Browse
-                    </span>
-                  </label>
-                  <small className="block text-[0.88rem] text-[#e53935] mt-[0.4rem]">
-                    Incorrect or random documents may lead to permanent profile
-                    suspension.
-                  </small>
+                  <DocBrowse placeholder="Upload GST, COI, MSME" />
                 </FormField>
                 <FormField
                   label="Parent / Registered Company Name"

@@ -131,17 +131,14 @@ export default function Tenders() {
           <EmptyState
             iconBg="muted"
             icon={
-              <svg
+              <Icon
+                n="check"
                 width="26"
                 height="26"
-                viewBox="0 0 24 24"
                 fill="none"
                 stroke="#9ca3af"
                 strokeWidth="1.8"
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path d="M9 12l2 2 4-4" />
-              </svg>
+              />
             }
             title="No Applied Tenders"
             description="You haven't submitted proposals for any tenders yet. Explore the Open Tenders board and quote on verified client requirements."

@@ -25,33 +25,18 @@ export const MAG_ITEMS = [
   ["history", "History of Payment", "/my-account/magazine/history"],
 ];
 
-export const SideIcon = ({ n }) =>
-  n === "history" ? (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 2" />
-    </svg>
-  ) : (
-    <Icon
-      n={n}
-      width="17"
-      height="17"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  );
+export const SideIcon = ({ n }) => (
+  <Icon
+    n={n}
+    width="17"
+    height="17"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+);
 
 const itemCls = (active) =>
   `flex items-center gap-[0.9rem] px-[1rem] py-[0.78rem] rounded-[0.7rem] text-[1.05rem] font-semibold w-full text-left cursor-pointer font-sans border-0 transition-colors ${

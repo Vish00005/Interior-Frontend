@@ -15,17 +15,14 @@ export default function MagazineHistory() {
         className="!max-w-none !my-0"
         iconBg="muted"
         icon={
-          <svg
+          <Icon
+            n="history"
             width="24"
             height="24"
-            viewBox="0 0 24 24"
             fill="none"
             stroke="#9ca3af"
             strokeWidth="1.8"
-          >
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3 2" />
-          </svg>
+          />
         }
         title="No payment history yet"
         description="Your magazine payments will appear here after purchase."

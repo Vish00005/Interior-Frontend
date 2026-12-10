@@ -141,17 +141,7 @@ export default function Header() {
               onClick={() => setDrawer(true)}
               className="bg-transparent border-0 p-[0.3rem] text-ink cursor-pointer flex"
             >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              >
-                <path d="M3 6h18M3 12h18M3 18h18" />
-              </svg>
+              <Icon n="menu" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
             </button>
           </div>
         </Container>
@@ -245,20 +235,7 @@ export default function Header() {
                   onClick={close}
                   className={({ isActive }) => linkCls(isActive)}
                 >
-                  {ic === "home" ? (
-                    <svg
-                      width="17"
-                      height="17"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                    >
-                      <path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V10.5z" />
-                    </svg>
-                  ) : (
-                    <SideIcon n={ic} />
-                  )}
+                  <SideIcon n={ic} />
                   {label}
                 </NavLink>
               ))}

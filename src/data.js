@@ -128,10 +128,10 @@ export const TESTIMONIALS = [
   ],
 ];
 export const LOCS = [
-  ["Ahmedabad", "#7ec3ea", "#3f8f4a"],
-  ["Mumbai", "#8aa4e6", "#8a6a55"],
-  ["Bangalore", "#8fb8dc", "#6b6a60"],
-  ["Delhi", "#9fb5bf", "#c58b5a"],
+  ["Ahmedabad", "https://vendor.topinteriorsindia.com/locations/Ahmedabad.jpg"],
+  ["Mumbai", "https://vendor.topinteriorsindia.com/locations/Mumbai.png"],
+  ["Bangalore", "https://vendor.topinteriorsindia.com/locations/Bangalore.png"],
+  ["Delhi", "https://vendor.topinteriorsindia.com/locations/Delhi.jpg"],
 ];
 const C = {
   Gujarat:

@@ -120,43 +120,28 @@ export default function Profile() {
         </form>
 
         <div className="mt-[2.8rem] pt-[2rem] border-t border-[#f1f5f9]">
-          <FormField label="Email Address">
-            <div className="flex gap-[0.9rem] items-center">
-              <InputControl
-                value={email}
-                readOnly={editField !== "email"}
-                onChange={(e) => setEmail(e.target.value)}
-                className="flex-1"
-              />
-              <Button
-                variant="outline"
-                className="h-[3.6rem] px-[1.5rem]"
-                onClick={() => toggleField("email")}
-              >
-                <SideIcon n="edit" />{" "}
-                {editField === "email" ? "Save" : "Update"}
-              </Button>
-            </div>
-          </FormField>
-
-          <FormField label="Mobile Number">
-            <div className="flex gap-[0.9rem] items-center">
-              <InputControl
-                value={mobile}
-                readOnly={editField !== "mobile"}
-                onChange={(e) => setMobile(e.target.value)}
-                className="flex-1"
-              />
-              <Button
-                variant="outline"
-                className="h-[3.6rem] px-[1.5rem]"
-                onClick={() => toggleField("mobile")}
-              >
-                <SideIcon n="edit" />{" "}
-                {editField === "mobile" ? "Save" : "Update"}
-              </Button>
-            </div>
-          </FormField>
+          {[
+            ["email", "Email Address", email, setEmail],
+            ["mobile", "Mobile Number", mobile, setMobile],
+          ].map(([key, label, val, setter]) => (
+            <FormField key={key} label={label}>
+              <div className="flex gap-[0.9rem] items-center">
+                <InputControl
+                  value={val}
+                  readOnly={editField !== key}
+                  onChange={(e) => setter(e.target.value)}
+                  className="flex-1"
+                />
+                <Button
+                  variant="outline"
+                  className="h-[3.6rem] px-[1.5rem]"
+                  onClick={() => toggleField(key)}
+                >
+                  <SideIcon n="edit" /> {editField === key ? "Save" : "Update"}
+                </Button>
+              </div>
+            </FormField>
+          ))}
         </div>
       </Box>
     </DashboardLayout>

@@ -51,10 +51,10 @@ export default function Home() {
   return (
     <main>
       <div
-        className="h-[34rem] md:h-[47.5rem] relative grid place-items-center text-white text-center after:content-[''] after:absolute after:left-[48%] after:right-[6%] after:bottom-0 after:h-[34%] after:bg-[#8a8b88] after:rounded-t-[2rem] after:opacity-55"
+        className="h-[34rem] md:h-[47.5rem] relative grid place-items-center text-white text-center bg-cover bg-center"
         style={{
-          background:
-            "linear-gradient(rgba(10,15,25,.4),rgba(10,15,25,.4)),radial-gradient(circle at 62% 38%,#e4eaea 0 5rem,transparent 5.1rem),linear-gradient(180deg,#aab5b7 0,#8f9a9a 60%,#7a7466 60%,#8b8478 100%)",
+          backgroundImage:
+            'linear-gradient(rgba(10,15,25,0.4),rgba(10,15,25,0.4)),url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=1920")',
         }}
       >
         <div className="relative z-[1] w-full">
@@ -90,14 +90,14 @@ export default function Home() {
           <h2 className="text-[2.5rem] m-0 mb-[3rem] font-semibold leading-[1.1]">
             Explore Popular Location
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-[1.5rem] md:gap-[1.8rem]">
-            {LOCS.map(([n, a, b]) => (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-[1.2rem] md:gap-[1.8rem]">
+            {LOCS.map(([n, img]) => (
               <Link
                 key={n}
                 to="/vendors"
-                className="h-[20rem] md:h-[26.3rem] rounded-[1.2rem] relative overflow-hidden shadow-[0_0.4rem_1.2rem_rgba(0,0,0,0.14)] flex items-end justify-center text-white font-semibold text-[1.1rem] pb-[1.1rem] before:content-[''] before:absolute before:left-[18%] before:right-[18%] before:bottom-[30%] before:h-[38%] before:bg-[rgba(60,50,45,0.55)] before:rounded-[3rem_3rem_0.2rem_0.2rem]"
+                className="h-[20rem] md:h-[26.3rem] rounded-[1.2rem] relative overflow-hidden shadow-[0_0.4rem_1.2rem_rgba(0,0,0,0.14)] flex items-end justify-center text-white font-semibold text-[1.1rem] pb-[1.1rem] bg-cover bg-center"
                 style={{
-                  background: `linear-gradient(180deg,${a} 0,#dfe9f3 55%,${b} 100%)`,
+                  backgroundImage: `linear-gradient(to top,rgba(0,0,0,0.45),transparent 45%),url("${img}")`,
                 }}
               >
                 <span className="relative">{n}</span>

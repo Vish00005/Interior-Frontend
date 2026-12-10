@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Icon from "../components/Icon";
 import DashboardLayout from "../components/DashboardLayout";
 import {
   Badge,
@@ -84,17 +85,14 @@ export default function SupportTickets() {
         className="!max-w-none !my-0"
         iconBg="muted"
         icon={
-          <svg
+          <Icon
+            n="alert"
             width="24"
             height="24"
-            viewBox="0 0 24 24"
             fill="none"
             stroke="#9ca3af"
             strokeWidth="1.8"
-          >
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 8v4M12 16h.01" />
-          </svg>
+          />
         }
         title="No support tickets submitted yet."
         description="If you have any queries, feel free to submit them using the button above."

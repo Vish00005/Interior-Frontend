@@ -240,17 +240,14 @@ export default function GetQuotation() {
           <EmptyState
             iconBg="muted"
             icon={
-              <svg
+              <Icon
+                n="history"
                 width="26"
                 height="26"
-                viewBox="0 0 24 24"
                 fill="none"
                 stroke="#9ca3af"
                 strokeWidth="1.8"
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
+              />
             }
             title="No History Records Found"
             description="No past, closed or awarded quotation requirements found matching your selected filter."
